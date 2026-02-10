@@ -1,0 +1,135 @@
+openapi: 3.0.0
+
+info:
+  title: CertiApp API
+  description: API documentation for certificate management system
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:5000/user
+    description: Local development server
+
+tags:
+  - name: Home
+    description: Home API
+  - name: Certificates
+    description: Certificate management APIs
+
+paths:
+  /home:
+    get:
+      tags:
+        - Home
+      summary: Welcome message
+      responses:
+        200:
+          description: Successful response
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Welcome Certiapp
+
+  /issue:
+    post:
+      tags:
+        - Certificates
+      summary: Issue a new certificate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Certificate'
+      responses:
+        201:
+          description: Certificate issued successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Certificate'
+        400:
+          description: Bad Request
+
+  /view:
+    get:
+      tags:
+        - Certificates
+      summary: View all certificates
+      responses:
+        200:
+          description: List of all certificates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Certificate'
+
+  /courseName:
+    get:
+      tags:
+        - Certificates
+      summary: Get certificate by course name
+      parameters:
+        - name: course
+          in: query
+          required: true
+          schema:
+            type: string
+            example: MERN Stack
+      responses:
+        200:
+          description: Certificate found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Certificate'
+        404:
+          description: Course not found
+
+  /Update:
+    put:
+      tags:
+        - Certificates
+      summary: Update certificate by course name
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Certificate'
+      responses:
+        200:
+          description: Certificate updated successfully
+        404:
+          description: Course not found
+
+components:
+  schemas:
+    Certificate:
+      type: object
+      required:
+        - course
+        - certificateId
+        - candidatename
+        - grade
+        - date
+      properties:
+        course:
+          type: string
+          example: MERN Stack
+        certificateId:
+          type: number
+          example: 1001
+        candidatename:
+          type: string
+          example: Anjana Krishnan
+        grade:
+          type: string
+          example: A+
+        date:
+          type: number
+          example: 20240210
